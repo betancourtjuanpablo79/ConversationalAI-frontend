@@ -1,0 +1,58 @@
+<div class="chat-container">
+  <div class="chat-header">
+    <h2>AI Job Search Assistant</h2>
+    <div class="connection-status" [class.connected]="isConnected">
+      <mat-icon>{{ isConnected ? 'check_circle' : 'cancel' }}</mat-icon>
+      <span>{{ isConnected ? 'Connected' : 'Disconnected' }}</span>
+    </div>
+    <button mat-icon-button (click)="clearChat()" matTooltip="Clear chat">
+      <mat-icon>delete_sweep</mat-icon>
+    </button>
+  </div>
+
+  <div class="chat-messages">
+    <div *ngFor="let message of messages" 
+         class="message" 
+         [class.user-message]="message.type === MessageType.User"
+         [class.assistant-message]="message.type === MessageType.Assistant"
+         [class.error-message]="message.type === MessageType.Error">
+      
+      <div class="message-avatar">
+        <mat-icon>{{ message.type === MessageType.User ? 'person' : 'smart_toy' }}</mat-icon>
+      </div>
+      
+      <div class="message-content">
+        <div class="message-text">{{ message.text }}</div>
+        
+        <div *ngIf="message.jobs && message.jobs.length > 0" class="job-results">
+          <app-job-card *ngFor="let job of message.jobs" [job]="job"></app-job-card>
+        </div>
+        
+        <div class="message-timestamp">
+          {{ message.timestamp | date:'short' }}
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="!isConnected" class="connection-warning">
+      <mat-icon>warning</mat-icon>
+      <span>Attempting to reconnect...</span>
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Type your message...</mat-label>
+      <input matInput
+             [(ngModel)]="userInput"
+             (keypress)="handleKeyPress($event)"
+             [disabled]="!isConnected || isSending"
+             placeholder="e.g., Find me senior software engineer jobs in Seattle">
+      <button mat-icon-button matSuffix 
+              (click)="sendMessage()"
+              [disabled]="!userInput.trim() || !isConnected || isSending">
+        <mat-icon>{{ isSending ? 'hourglass_empty' : 'send' }}</mat-icon>
+      </button>
+    </mat-form-field>
+  </div>
+</div>

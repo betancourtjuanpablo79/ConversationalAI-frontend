@@ -1,0 +1,54 @@
+<mat-card class="job-card">
+  <mat-card-header>
+    <mat-card-title>{{ job.title }}</mat-card-title>
+    <mat-card-subtitle>
+      <div class="company-info">
+        <mat-icon>business</mat-icon>
+        <span>{{ job.company }}</span>
+      </div>
+      <div class="location-info">
+        <mat-icon>location_on</mat-icon>
+        <span>{{ job.location }}</span>
+        <mat-chip *ngIf="job.remote" color="accent" selected>Remote</mat-chip>
+      </div>
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content>
+    <div class="job-details">
+      <div *ngIf="job.salaryRange" class="salary">
+        <mat-icon>payments</mat-icon>
+        <span>{{ job.salaryRange }}</span>
+      </div>
+      
+      <div class="employment-type">
+        <mat-chip>{{ job.employmentType }}</mat-chip>
+        <mat-chip>{{ job.experienceLevel }}</mat-chip>
+      </div>
+
+      <div class="description" [innerHTML]="job.description | slice:0:200"></div>
+      
+      <div *ngIf="job.requirements && job.requirements.length > 0" class="requirements">
+        <strong>Key Requirements:</strong>
+        <ul>
+          <li *ngFor="let req of job.requirements.slice(0, 3)">{{ req }}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job-footer">
+      <div class="source-badge">
+        <mat-icon>{{ getSourceIcon() }}</mat-icon>
+        <span>{{ job.source }}</span>
+      </div>
+      <span class="posted-date">Posted: {{ job.postedDate | date:'shortDate' }}</span>
+    </div>
+  </mat-card-content>
+
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="openJobLink()">
+      <mat-icon>open_in_new</mat-icon>
+      View Full Details
+    </button>
+  </mat-card-actions>
+</mat-card>
