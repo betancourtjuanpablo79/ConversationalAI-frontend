@@ -234,12 +234,12 @@ describe('ChatComponent', () => {
   describe('ngOnDestroy', () => {
     it('should unsubscribe on destroy', () => {
       const destroySpy = spyOn(component['destroy$'], 'next');
-      const completespy = spyOn(component['destroy$'], 'complete');
+      const completeSpy = spyOn(component['destroy$'], 'complete');
 
       component.ngOnDestroy();
 
       expect(destroySpy).toHaveBeenCalled();
-      expect(completespy).toHaveBeenCalled();
+      expect(completeSpy).toHaveBeenCalled();
     });
   });
 

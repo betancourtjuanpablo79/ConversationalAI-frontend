@@ -76,6 +76,12 @@ describe('ChatService', () => {
       expect(typeof id).toBe('string');
       expect(id.length).toBeGreaterThan(0);
       expect(id).toContain('-');
+      
+      // Check that it starts with a timestamp-like number
+      const parts = id.split('-');
+      expect(parts.length).toBe(2);
+      expect(Number.isNaN(Number(parts[0]))).toBe(false);
+      expect(parts[0].length).toBeGreaterThan(10); // Timestamp should be at least 10 digits
     });
   });
 });
